@@ -13,8 +13,7 @@ public class EcualizadorFactory {
     /**
      * Constructor privado.
      */
-    private EcualizadorFactory() {
-    }
+    private EcualizadorFactory() {}
 
     /**
      * Devuelve todos los presets disponibles.
