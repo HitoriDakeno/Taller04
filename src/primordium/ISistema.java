@@ -2,9 +2,9 @@ package primordium;
 
 import java.util.ArrayList;
 
-import dominio.Audio;
-import dominio.Cancion;
-import dominio.ListaReproduccion;
+import domain.Audio;
+import domain.Cancion;
+import domain.ListaReproduccion;
 
 /**
  * Define las operaciones que puede realizar la interfaz gráfica.
