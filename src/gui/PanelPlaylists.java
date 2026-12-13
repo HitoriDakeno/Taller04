@@ -48,26 +48,17 @@ public class PanelPlaylists extends JPanel {
 
         setLayout(new BorderLayout(10, 10));
 
-        setBorder(
-                javax.swing.BorderFactory.createEmptyBorder(
-                        15, 15, 15, 15
-                )
-        );
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-        modeloPlaylists =
-                new DefaultListModel<ListaReproduccion>();
+        modeloPlaylists = new DefaultListModel<ListaReproduccion>();
 
-        modeloCanciones =
-                new DefaultListModel<Cancion>();
+        modeloCanciones = new DefaultListModel<Cancion>();
 
-        listaPlaylists =
-                new JList<ListaReproduccion>(modeloPlaylists);
+        listaPlaylists = new JList<ListaReproduccion>(modeloPlaylists);
 
-        listaCanciones =
-                new JList<Cancion>(modeloCanciones);
+        listaCanciones = new JList<Cancion>(modeloCanciones);
 
-        JPanel listas = new JPanel(
-                new GridLayout(1, 2, 10, 10)
+        JPanel listas = new JPanel(new GridLayout(1, 2, 10, 10)
         );
 
         listas.add(new JScrollPane(listaPlaylists));
@@ -148,13 +139,11 @@ public class PanelPlaylists extends JPanel {
      */
     private void actualizarPlaylists() {
 
-        ListaReproduccion seleccionada =
-                listaPlaylists.getSelectedValue();
+        ListaReproduccion seleccionada = listaPlaylists.getSelectedValue();
 
         modeloPlaylists.clear();
 
-        ArrayList<ListaReproduccion> playlists =
-                sistema.obtenerPlaylists();
+        ArrayList<ListaReproduccion> playlists = sistema.obtenerPlaylists();
 
         for (int i = 0; i < playlists.size(); i++) {
 
@@ -163,14 +152,10 @@ public class PanelPlaylists extends JPanel {
 
         if (seleccionada != null) {
 
-            listaPlaylists.setSelectedValue(
-                    seleccionada,
-                    true
-            );
+            listaPlaylists.setSelectedValue(seleccionada,true);
         }
 
-        if (listaPlaylists.getSelectedValue() == null
-                && modeloPlaylists.size() > 0) {
+        if (listaPlaylists.getSelectedValue() == null && modeloPlaylists.size() > 0) {
 
             listaPlaylists.setSelectedIndex(0);
         }
@@ -185,15 +170,13 @@ public class PanelPlaylists extends JPanel {
 
         modeloCanciones.clear();
 
-        ListaReproduccion playlist =
-                listaPlaylists.getSelectedValue();
+        ListaReproduccion playlist = listaPlaylists.getSelectedValue();
 
         if (playlist == null) {
             return;
         }
 
-        ArrayList<Cancion> canciones =
-                playlist.getCanciones();
+        ArrayList<Cancion> canciones = playlist.getCanciones();
 
         for (int i = 0; i < canciones.size(); i++) {
 
@@ -206,10 +189,7 @@ public class PanelPlaylists extends JPanel {
      */
     private void crearPlaylist() {
 
-        String nombre = JOptionPane.showInputDialog(
-                this,
-                "Ingrese el nombre de la playlist:"
-        );
+        String nombre = JOptionPane.showInputDialog(this, "Ingrese el nombre de la playlist:");
 
         if (nombre == null) {
             return;
@@ -217,10 +197,7 @@ public class PanelPlaylists extends JPanel {
 
         if (!sistema.crearPlaylist(nombre)) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Nombre vacío, inválido o ya utilizado."
-            );
+            JOptionPane.showMessageDialog(this, "Nombre vacío, inválido o ya utilizado.");
         }
 
         actualizarPlaylists();
@@ -231,61 +208,40 @@ public class PanelPlaylists extends JPanel {
      */
     private void agregarCancion() {
 
-        ListaReproduccion playlist =
-                listaPlaylists.getSelectedValue();
+        ListaReproduccion playlist = listaPlaylists.getSelectedValue();
 
         if (playlist == null) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Primero cree o seleccione una playlist."
-            );
+            JOptionPane.showMessageDialog(this, "Primero cree o seleccione una playlist.");
 
             return;
         }
 
-        ArrayList<Cancion> canciones =
-                sistema.obtenerCanciones();
+        ArrayList<Cancion> canciones = sistema.obtenerCanciones();
 
         if (canciones.size() == 0) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No hay canciones en la biblioteca."
-            );
+            JOptionPane.showMessageDialog(this,"No hay canciones en la biblioteca.");
 
             return;
         }
 
-        JComboBox<Cancion> selector =
-                new JComboBox<Cancion>();
+        JComboBox<Cancion> selector = new JComboBox<Cancion>();
 
         for (int i = 0; i < canciones.size(); i++) {
 
             selector.addItem(canciones.get(i));
         }
 
-        int opcion = JOptionPane.showConfirmDialog(
-                this,
-                selector,
-                "Seleccione una canción",
-                JOptionPane.OK_CANCEL_OPTION
-        );
+        int opcion = JOptionPane.showConfirmDialog(this,selector, "Seleccione una canción",JOptionPane.OK_CANCEL_OPTION);
 
         if (opcion == JOptionPane.OK_OPTION) {
 
-            Cancion cancion =
-                    (Cancion) selector.getSelectedItem();
+            Cancion cancion = (Cancion) selector.getSelectedItem();
 
-            if (cancion != null
-                    && !sistema.agregarCancionPlaylist(
-                            playlist,
-                            cancion)) {
+            if (cancion != null && !sistema.agregarCancionPlaylist(playlist, cancion)) {
 
-                JOptionPane.showMessageDialog(
-                        this,
-                        "La canción ya estaba agregada."
-                );
+                JOptionPane.showMessageDialog(this, "La canción ya estaba agregada.");
             }
         }
 
@@ -297,18 +253,13 @@ public class PanelPlaylists extends JPanel {
      */
     private void eliminarCancion() {
 
-        ListaReproduccion playlist =
-                listaPlaylists.getSelectedValue();
+        ListaReproduccion playlist =listaPlaylists.getSelectedValue();
 
-        Cancion cancion =
-                listaCanciones.getSelectedValue();
+        Cancion cancion = listaCanciones.getSelectedValue();
 
         if (playlist == null || cancion == null) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Seleccione una playlist y una canción."
-            );
+            JOptionPane.showMessageDialog(this, "Seleccione una playlist y una canción.");
 
             return;
         }
@@ -323,11 +274,9 @@ public class PanelPlaylists extends JPanel {
      */
     private void reproducirPlaylist() {
 
-        ListaReproduccion playlist =
-                listaPlaylists.getSelectedValue();
+        ListaReproduccion playlist = listaPlaylists.getSelectedValue();
 
-        if (playlist == null
-                || !sistema.reproducirPlaylist(playlist)) {
+        if (playlist == null || !sistema.reproducirPlaylist(playlist)) {
 
             String error = sistema.obtenerUltimoError();
 
@@ -336,10 +285,7 @@ public class PanelPlaylists extends JPanel {
                 error = "Seleccione una playlist que contenga canciones.";
             }
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    error
-            );
+            JOptionPane.showMessageDialog(this, error);
         }
     }
 }
