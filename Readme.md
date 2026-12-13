@@ -9,8 +9,7 @@ El programa implementa un reproductor de audio local llamado SPOOtify. La aplica
 La interfaz gráfica está desarrollada con Java Swing y la reproducción de sonido utiliza la biblioteca estándar `javax.sound.sampled`.
 
 ## Integrante
-* David Villalobos -21.646.173-8
-* HitoriDakeno - ICCI - GitHub: [HitoriDakeno](https://github.com/HitoriDakeno)
+* David Villalobos -21.646.173-8 - HitoriDakeno 
 
 ## Estructura del proyecto
 
