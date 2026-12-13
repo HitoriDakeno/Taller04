@@ -159,8 +159,7 @@ public class SistemaImpl implements ISistema {
     @Override
     public ArrayList<Audio> buscarAudios(String texto) {
 
-        ArrayList<Audio> encontrados =
-                new ArrayList<Audio>();
+        ArrayList<Audio> encontrados = new ArrayList<Audio>();
 
         String filtro = "";
 
@@ -172,14 +171,9 @@ public class SistemaImpl implements ISistema {
 
             Audio audio = biblioteca.get(i);
 
-            String datos = (
-                    audio.getTitulo()
-                    + " "
-                    + audio.getInformacionSecundaria()
-            ).toLowerCase();
+            String datos = (audio.getTitulo()+ " " + audio.getInformacionSecundaria()).toLowerCase();
 
-            if (filtro.length() == 0
-                    || datos.indexOf(filtro) >= 0) {
+            if (filtro.length() == 0 || datos.indexOf(filtro) >= 0) {
 
                 encontrados.add(audio);
             }
@@ -216,17 +210,14 @@ public class SistemaImpl implements ISistema {
             return false;
         }
 
-        if (nombre.length() == 0
-                || !tieneCaracter(nombre)
-                || nombre.indexOf(';') >= 0) {
+        if (nombre.length() == 0 || !tieneCaracter(nombre)  || nombre.indexOf(';') >= 0) {
 
             return false;
         }
 
         for (int i = 0; i < playlists.size(); i++) {
 
-            if (playlists.get(i).getNombre()
-                    .equalsIgnoreCase(nombre)) {
+            if (playlists.get(i).getNombre().equalsIgnoreCase(nombre)) {
 
                 return false;
             }
@@ -241,9 +232,7 @@ public class SistemaImpl implements ISistema {
      * Agrega una canción a una playlist perteneciente al sistema.
      */
     @Override
-    public boolean agregarCancionPlaylist(
-            ListaReproduccion playlist,
-            Cancion cancion) {
+    public boolean agregarCancionPlaylist(ListaReproduccion playlist,Cancion cancion) {
 
         if (playlist == null || cancion == null) {
             return false;
@@ -298,9 +287,7 @@ public class SistemaImpl implements ISistema {
     /**
      * Busca una canción por referencia dentro de una lista.
      */
-    private int buscarCancion(
-            Cancion cancion,
-            ArrayList<Cancion> lista) {
+    private int buscarCancion(Cancion cancion,ArrayList<Cancion> lista) {
 
         for (int i = 0; i < lista.size(); i++) {
 
@@ -316,7 +303,8 @@ public class SistemaImpl implements ISistema {
      * Reproduce un audio seleccionado desde la biblioteca.
      */
     @Override
-    public boolean reproducirAudio(Audio audio) {
+    public boolean reproducirAudio(Audio audio) 
+    {
 
         if (audio == null || !contieneAudio(audio)) {
             return false;
@@ -374,8 +362,7 @@ public class SistemaImpl implements ISistema {
     @Override
     public boolean reproducirPlaylist(ListaReproduccion playlist) {
 
-        if (playlist == null
-                || playlist.getCanciones().size() == 0) {
+        if (playlist == null || playlist.getCanciones().size() == 0) {
 
             return false;
         }
@@ -402,8 +389,7 @@ public class SistemaImpl implements ISistema {
 
         indiceEpisodio = -1;
 
-        colaCanciones = modoActual.ordenar(
-                playlist.getCanciones()
+        colaCanciones = modoActual.ordenar(playlist.getCanciones()
         );
 
         indiceCola = 0;
@@ -418,9 +404,7 @@ public class SistemaImpl implements ISistema {
 
         actualizarEstadisticasTiempo();
 
-        boolean correcto = reproductor.reproducir(
-                audio,
-                presetActual
+        boolean correcto = reproductor.reproducir(audio,presetActual
         );
 
         if (correcto) {
@@ -450,8 +434,7 @@ public class SistemaImpl implements ISistema {
             return;
         }
 
-        ArrayList<EpisodioPodcast> episodios =
-                podcastActual.getEpisodios();
+        ArrayList<EpisodioPodcast> episodios = podcastActual.getEpisodios();
 
         if (episodios.size() == 0) {
             return;
@@ -490,8 +473,7 @@ public class SistemaImpl implements ISistema {
 
             avanzarPodcast(1);
 
-        } else if (indiceCola >= 0
-                && indiceCola + 1 < colaCanciones.size()) {
+        } else if (indiceCola >= 0 && indiceCola + 1 < colaCanciones.size()) {
 
             indiceCola++;
 
@@ -538,14 +520,12 @@ public class SistemaImpl implements ISistema {
 
             // Registrar salto si todavía no ha terminado.
 
-            if (reproductor.obtenerPosicion()
-                    < reproductor.obtenerDuracion() - 250) {
+            if (reproductor.obtenerPosicion() < reproductor.obtenerDuracion() - 250) {
 
                 estadisticas.registrarSalto(actual);
             }
 
-            if (indiceCola >= 0
-                    && indiceCola + 1 < colaCanciones.size()) {
+            if (indiceCola >= 0 && indiceCola + 1 < colaCanciones.size()) {
 
                 indiceCola++;
 
@@ -628,31 +608,26 @@ public class SistemaImpl implements ISistema {
 
         modoActual = nuevoModo;
 
-        if (!playlistActiva || indiceCola < 0
-                || indiceCola + 1 >= colaCanciones.size()) {
+        if (!playlistActiva || indiceCola < 0 || indiceCola + 1 >= colaCanciones.size()) {
 
             return;
         }
 
-        ArrayList<Cancion> anteriores =
-                new ArrayList<Cancion>();
+        ArrayList<Cancion> anteriores = new ArrayList<Cancion>();
 
-        ArrayList<Cancion> pendientes =
-                new ArrayList<Cancion>();
+        ArrayList<Cancion> pendientes = new ArrayList<Cancion>();
 
         for (int i = 0; i <= indiceCola; i++) {
 
             anteriores.add(colaCanciones.get(i));
         }
 
-        for (int i = indiceCola + 1;
-                i < colaCanciones.size(); i++) {
+        for (int i = indiceCola + 1; i < colaCanciones.size(); i++) {
 
             pendientes.add(colaCanciones.get(i));
         }
 
-        ArrayList<Cancion> ordenadas =
-                modoActual.ordenar(pendientes);
+        ArrayList<Cancion> ordenadas = modoActual.ordenar(pendientes);
 
         for (int i = 0; i < ordenadas.size(); i++) {
 
@@ -804,9 +779,7 @@ public class SistemaImpl implements ISistema {
 
         String[] resultado = new String[5];
 
-        resultado[0] = String.format(
-                "%.2f",
-                estadisticas.obtenerTiempoTotal() / 60000.0
+        resultado[0] = String.format("%.2f", estadisticas.obtenerTiempoTotal() / 60000.0
         );
 
         resultado[1] = visitor.obtenerMasEscuchada();
@@ -815,8 +788,7 @@ public class SistemaImpl implements ISistema {
 
         resultado[3] = visitor.obtenerArtistaMasEscuchado();
 
-        resultado[4] = String.valueOf(
-                visitor.getCancionesDistintas()
+        resultado[4] = String.valueOf(visitor.getCancionesDistintas()
         );
 
         return resultado;
@@ -845,8 +817,7 @@ public class SistemaImpl implements ISistema {
     @Override
     public ArrayList<String> obtenerNombresModos() {
 
-        ArrayList<String> nombres =
-                new ArrayList<String>();
+        ArrayList<String> nombres = new ArrayList<String>();
 
         for (int i = 0; i < modos.size(); i++) {
 
